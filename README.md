@@ -96,21 +96,36 @@ This project addresses these challenges by delivering an interactive Power BI da
 ## 📁 Folder Structure
 
 ```
-p1_ecommerce/
-├── data/
-│   ├── List_of_Orders.csv
-│   ├── Order_Details.csv
-│   └── Sales_Target.csv
-├── sql/
-│   ├── 01_fact_orders.sql
-│   ├── 02_dim_customer.sql
-│   ├── 03_dim_product.sql
-│   ├── 04_dim_calendar.sql
-│   └── 05_business_queries.sql
-├── dashboard/
-│   └── Ecommerce_Dashboard.pbix
+Ecommerce-sales-analysis/
+├── Images/
+│   ├── Customer_Details.png
+│   ├── Product_Details.png
+│   └── Sales_Overview.png
+├── PowerBI/
+│   └── Dashboard.pbix
+├── SQL/
+│   └── all_queries.sql
+├── XL/
+│   ├── List of Orders.csv
+│   ├── Order Details.csv
+│   └── Sales target.csv
 └── README.md
 ```
+
+## How to Run the SQL (SQL Server)
+
+1. Create a database.
+2. Import each CSV from `XL/` as a table with these names:
+
+   | File | Table |
+   |---|---|
+   | `List of Orders.csv` | `List_of_Orders` |
+   | `Order Details.csv` | `Order_Details` |
+   | `Sales target.csv` | `Sales_Target` |
+
+3. Keep `Order Date` and `Month of Order Date` as text, and `Amount` and `Target` as numbers.
+4. Skip the empty rows at the end of `List of Orders.csv`.
+5. Run `SQL/all_queries.sql`.
 
 ---
 

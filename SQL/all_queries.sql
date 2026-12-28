@@ -6,6 +6,9 @@
 
 -- ── FILE 1: FACT TABLE — Orders joined with Order Details ──────────────────
 -- 01_fact_orders.sql
+-- Order dates in the CSV are dd-mm-yyyy
+SET DATEFORMAT dmy;
+
 SELECT
     o.[Order ID]          AS OrderID,
     o.[Order Date]        AS OrderDate,
@@ -150,19 +153,33 @@ FROM [Order_Details] AS d
 GROUP BY d.[Category], d.[Sub-Category]
 ORDER BY TotalProfit DESC;
 
--- Q7: Sales vs Target by Category
+-- Q7: Sales vs target, matched on month AND category (SQL Server)
+WITH monthly_sales AS (
+    SELECT
+        FORMAT(CONVERT(DATE, o.[Order Date], 103), 'MMM-yy', 'en-US') AS MonthLabel,
+        d.Category,
+        SUM(d.Amount) AS Sales
+    FROM [List_of_Orders] AS o
+    JOIN [Order_Details] AS d
+        ON d.[Order ID] = o.[Order ID]
+    GROUP BY
+        FORMAT(CONVERT(DATE, o.[Order Date], 103), 'MMM-yy', 'en-US'),
+        d.Category
+)
 SELECT
-    t.[Category],
-    t.[Month of Order Date]          AS TargetMonth,
-    t.[Target]                       AS SalesTarget,
-    COALESCE(SUM(d.[Amount]), 0)     AS ActualSales,
-    COALESCE(SUM(d.[Amount]), 0) - t.[Target] AS Variance,
-    CASE WHEN COALESCE(SUM(d.[Amount]), 0) >= t.[Target]
-         THEN 'Met Target' ELSE 'Below Target' END AS Status
+    t.[Month of Order Date],
+    t.Category,
+    t.Target,
+    COALESCE(s.Sales, 0) AS Sales,
+    COALESCE(s.Sales, 0) - t.Target AS Variance,
+    CASE WHEN COALESCE(s.Sales, 0) >= t.Target THEN 'Met' ELSE 'Below Target' END AS Status
 FROM [Sales_Target] AS t
-LEFT JOIN [Order_Details] AS d ON d.[Category] = t.[Category]
-GROUP BY t.[Category], t.[Month of Order Date], t.[Target]
-ORDER BY t.[Category], t.[Month of Order Date];
+LEFT JOIN monthly_sales AS s
+    ON s.MonthLabel = t.[Month of Order Date]
+   AND s.Category = t.Category
+ORDER BY
+    CONVERT(DATE, '01 ' + REPLACE(t.[Month of Order Date], '-', ' '), 6),
+    t.Category;
 
 -- Q8: Quarterly Performance
 SELECT
