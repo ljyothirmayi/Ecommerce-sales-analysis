@@ -73,17 +73,43 @@ Not auto-corrected, only reported: Delhi and Chandigarh each appear under two st
 
 ## How to Run
 
-Requires SQL Server 2017 or later (Express is fine) and `sqlcmd`. In PowerShell, from the project folder:
+You need Git, SQL Server (the free Express edition works) and Power BI Desktop. Type these in PowerShell, one at a time.
+
+**Step 1: Download the project**
+
+```powershell
+git clone https://github.com/jyothirmayiL-insights/Ecommerce-sales-analysis.git C:\Users\Public\Ecommerce-sales-analysis
+cd C:\Users\Public\Ecommerce-sales-analysis
+```
+
+**Step 2: Create the database** (first time only)
 
 ```powershell
 sqlcmd -S .\SQLEXPRESS -E -C -Q "CREATE DATABASE EcommerceSales"
-$env:DataPath = "$PWD\XL"
-sqlcmd -S .\SQLEXPRESS -E -C -d EcommerceSales -b -i SQL\01_load.sql
-sqlcmd -S .\SQLEXPRESS -E -C -d EcommerceSales -b -i SQL\02_data_quality.sql
-sqlcmd -S .\SQLEXPRESS -E -C -d EcommerceSales -b -i SQL\03_analysis.sql
 ```
 
-The SQL Server service must be able to read the `XL` folder. If loading reports "Access is denied", copy the project to a folder such as `C:\Users\Public`.
+**Step 3: Load the data**
+
+```powershell
+$env:DataPath = "$PWD\XL"
+sqlcmd -S .\SQLEXPRESS -E -C -d EcommerceSales -b -i SQL\01_load.sql
+```
+
+No message means it worked.
+
+**Step 4: Check the data** (you should see 500 orders, 1500 order lines, 36 targets)
+
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -C -d EcommerceSales -W -i SQL\02_data_quality.sql
+```
+
+**Step 5: See the results**
+
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -C -d EcommerceSales -W -i SQL\03_analysis.sql
+```
+
+**Step 6: Open the dashboard:** double-click `PowerBI\Dashboard.pbix`.
 
 ## Project Structure
 
