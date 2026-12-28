@@ -1,6 +1,6 @@
-# E-Commerce Sales Analysis | SQL Server + Power BI
+# E-Commerce Sales Analysis | SQL + Power BI
 
-In this project I analysed Indian e-commerce sales from April 2018 to March 2019 using SQL Server and Power BI. The data has 500 orders (1,500 order lines) from 19 states, worth ₹4.31L.
+In this project I analysed Indian e-commerce sales from April 2018 to March 2019 using SQL and Power BI. The data has 500 orders (1,500 order lines) from 19 states, worth ₹4.31L.
 
 ![Sales Overview](Images/Sales_Overview.png)
 
