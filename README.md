@@ -32,7 +32,7 @@ In this project I analysed Indian e-commerce sales from April 2018 to March 2019
 4. **Revisit Clothing targets**, which were met in only 3 of 12 months.
 5. **Reduce reliance on two states** by testing campaigns in Delhi, Uttar Pradesh and West Bengal, which are profitable.
 
-I can't say why these sales lost money, because the data has no cost or discount details. These are the areas I would check first.
+These are the areas I would check first. The data has no cost or discount details, so I can't yet say why the losses happened.
 
 ## Dashboard
 
