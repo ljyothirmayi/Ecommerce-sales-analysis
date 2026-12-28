@@ -1,4 +1,4 @@
-/* 03_analysis.sql: business questions, run after 01_load.sql. */
+/* 03_analysis.sql: my analysis queries. Run 01_load.sql first. */
 
 -- Q1. How is the business doing overall?
 SELECT COUNT(DISTINCT order_id) AS orders,

@@ -1,19 +1,17 @@
 # E-Commerce Sales Analysis | SQL Server + Power BI
 
-Analysis of an Indian e-commerce dataset (April 2018 to March 2019): **500 orders, 1,500 order lines, ₹4.31L revenue across 19 states**.
+In this project I analysed Indian e-commerce sales from April 2018 to March 2019 using SQL Server and Power BI. The data has 500 orders (1,500 order lines) from 19 states, worth ₹4.31L.
 
 ![Sales Overview](Images/Sales_Overview.png)
 
-## Business Questions
-
-The scenario: a retailer relying on static spreadsheet reports wants to know:
+## What I wanted to find out
 
 1. Which categories and products make or lose money?
 2. Which states and customers bring in the most revenue?
 3. How do revenue and profit change over the year?
 4. Are monthly category targets being met?
 
-## Key Findings
+## What I found
 
 | Area | Finding |
 |---|---|
@@ -26,7 +24,7 @@ The scenario: a retailer relying on static spreadsheet reports wants to know:
 | Targets | 16 of 36 monthly category targets met; total revenue is 1.0% below total target |
 | Customers | The top 10 customers give about 14% of revenue |
 
-## Recommendations
+## What I would suggest
 
 1. **Review pricing and discounting for Tables and Electronic Games**, the two loss-making sub-categories.
 2. **Investigate the April to September losses** before the next season: check discounts, costs and product mix.
@@ -34,7 +32,7 @@ The scenario: a retailer relying on static spreadsheet reports wants to know:
 4. **Revisit Clothing targets**, which were met in only 3 of 12 months.
 5. **Reduce reliance on two states** by testing campaigns in Delhi, Uttar Pradesh and West Bengal, which are profitable.
 
-These are starting points for investigation. The data has no cost, discount or price fields, so it cannot show why a sale lost money.
+I can't say why these sales lost money, because the data has no cost or discount details. These are the areas I would check first.
 
 ## Dashboard
 
@@ -46,9 +44,9 @@ Built in Power BI with slicers, KPI cards and three pages: [`PowerBI/Dashboard.p
 ### Product Analysis
 ![Product Analysis](Images/Product_Details.png)
 
-### Known limitations (planned fixes)
+### Things I still need to fix
 
-Where the dashboard differs from the SQL results, use the SQL results.
+If the dashboard and the SQL results differ, go by the SQL results.
 
 - The "+12.4% vs target" card is not correct; revenue is 1.0% below total target.
 - "Sales vs Target" shows the total target against every category.
@@ -64,7 +62,7 @@ Where the dashboard differs from the SQL results, use the SQL results.
 | `Order Details.csv` | Amount, profit, quantity, category, sub-category per line |
 | `Sales target.csv` | Monthly revenue target per category |
 
-The SQL load step leaves the CSV files unchanged and:
+While loading the data in SQL, I kept the CSV files as they are and:
 
 - converts text to proper date and number types
 - skips 60 blank rows and trims stray spaces (for example `Kerala `)
@@ -107,18 +105,11 @@ SQL Server (T-SQL), Power BI (data modelling, DAX), Excel/CSV.
 
 ---
 
-## 👩‍💻 About Me
+## About Me
 
-**Jyothirmayi Lakumarapu** — Data Analyst | SQL · Power BI · Python · Excel · AI Tools  
+I'm Jyothirmayi Lakumarapu, a data analyst. I work with SQL, Power BI, Python and Excel, and I like using data to answer practical business questions.
 
-Data Analyst skilled in transforming raw data into actionable business insights using SQL, Power BI, and Python.  
-Experienced in building end-to-end analytical solutions, from data preparation to interactive dashboards and advanced DAX-driven insights.  
-
-Actively leveraging AI tools and automation to accelerate analysis, improve efficiency, and deliver scalable data solutions.  
-
-Focused on solving real-world business problems and enabling data-driven decision-making.  
-
-🔗 LinkedIn: https://www.linkedin.com/in/jyothirmayi-lakumarapu-88a96a3ab/  
-📧 Email: jyothirmayilakumarapu@gmail.com  
+LinkedIn: https://www.linkedin.com/in/jyothirmayi-lakumarapu-88a96a3ab/  
+Email: jyothirmayilakumarapu@gmail.com  
 
 *Dataset: Indian E-Commerce Sales Data — Kaggle (Ben Roshan)*

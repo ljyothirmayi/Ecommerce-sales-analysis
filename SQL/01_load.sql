@@ -9,7 +9,7 @@ SET XACT_ABORT ON;
 DROP TABLE IF EXISTS dbo.order_lines, dbo.sales_targets, dbo.orders;
 DROP TABLE IF EXISTS #orders, #lines, #targets;
 
-/* 1. Staging: every column as text, so loading never fails on formatting */
+/* 1. Load everything as text first, so bad formats don't stop the import */
 CREATE TABLE #orders  (order_id varchar(20), order_date varchar(20), customer_name varchar(100), state varchar(100), city varchar(100));
 CREATE TABLE #lines   (order_id varchar(20), amount varchar(20), profit varchar(20), quantity varchar(20), category varchar(50), sub_category varchar(50));
 CREATE TABLE #targets (month_label varchar(10), category varchar(50), target varchar(20));
