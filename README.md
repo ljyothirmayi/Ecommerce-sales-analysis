@@ -71,6 +71,37 @@ While loading the data in SQL, I kept the CSV files as they are and:
 
 Not auto-corrected, only reported: Delhi and Chandigarh each appear under two states. There is no customer ID, so customers are identified by name, state and city.
 
+## Key SQL Queries
+
+```sql
+-- Sales and profit by category
+SELECT category, SUM(amount) AS revenue, SUM(profit) AS profit
+FROM dbo.vw_sales
+GROUP BY category
+ORDER BY revenue DESC;
+
+-- Loss-making sub-categories
+SELECT sub_category, SUM(profit) AS profit
+FROM dbo.vw_sales
+GROUP BY sub_category
+HAVING SUM(profit) < 0
+ORDER BY profit;
+
+-- Monthly performance
+SELECT order_month, SUM(amount) AS revenue, SUM(profit) AS profit
+FROM dbo.vw_sales
+GROUP BY order_month
+ORDER BY order_month;
+
+-- Top 5 states by revenue
+SELECT TOP (5) state, SUM(amount) AS revenue
+FROM dbo.vw_sales
+GROUP BY state
+ORDER BY revenue DESC;
+```
+
+All queries are in [`SQL/03_analysis.sql`](SQL/03_analysis.sql).
+
 ## How to Run
 
 You need Git, SQL Server (the free Express edition works) and Power BI Desktop. Type these in PowerShell, one at a time.
