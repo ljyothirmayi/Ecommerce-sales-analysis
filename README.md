@@ -1,181 +1,109 @@
-E-Commerce Sales Analysis — Advanced Power BI Dashboard with SQL & Excel
+# E-Commerce Sales Analysis | SQL Server + Power BI
 
-🚀 End-to-End Data Analytics Project | SQL + Power BI + Excel  
-📊 Analyzed 500+ orders worth ₹4.31L across 20+ states to identify revenue drivers, customer behavior, and regional performance trends.
+Analysis of an Indian e-commerce dataset (April 2018 to March 2019): **500 orders, 1,500 order lines, ₹4.31L revenue across 19 states**.
 
-🔗 **[View GitHub Repository →](https://github.com/jyothirmayiL-insights/Ecommerce-sales-analysis)**
+![Sales Overview](Images/Sales_Overview.png)
 
-## 📸 Dashboard Preview
-Interactive Power BI dashboard showcasing sales performance, customer insights, and product-level analytics.
+## Business Questions
 
-![Dashboard](Images/Sales_Overview.png)
+The scenario: a retailer relying on static spreadsheet reports wants to know:
 
-## 📌 Project Overview
+1. Which categories and products make or lose money?
+2. Which states and customers bring in the most revenue?
+3. How do revenue and profit change over the year?
+4. Are monthly category targets being met?
 
-This project delivers an end-to-end analysis of an e-commerce dataset to identify key revenue drivers, customer behavior patterns, and product performance trends.
-An interactive Power BI dashboard was developed to enable stakeholders to monitor KPIs, analyze business performance, and support data-driven decision-making.
+## Key Findings
 
----
+| Area | Finding |
+|---|---|
+| Overall | ₹4,31,502 revenue, ₹23,955 profit, **5.55% margin**, ₹863 average order value |
+| Seasonality | **Every month from April to September 2018 made a loss** (₹21,795 in total); October to March made ₹45,750 profit |
+| Loss-makers | Tables (-₹4,011, -17.7% margin) and Electronic Games (-₹1,236) lose money |
+| Order lines | 503 of 1,500 lines (34%) were sold at a loss |
+| Geography | Madhya Pradesh and Maharashtra give **46%** of revenue |
+| Categories | Electronics leads revenue (38%); Clothing has the best margin (8.0%); Furniture the weakest (1.8%) |
+| Targets | 16 of 36 monthly category targets met; total revenue is 1.0% below total target |
+| Customers | The top 10 customers give about 14% of revenue |
 
-## 🚀 Key Features
+## Recommendations
 
-- Performed end-to-end data analysis using SQL, Excel, and Power BI  
-- Developed an interactive dashboard with dynamic filtering using slicers and user controls  
-- Designed custom KPI cards using HTML formatting to enhance visual presentation  
-- Implemented Month-over-Month (MoM) revenue analysis using SQL queries  
-- Conducted category-wise and state-wise performance analysis to identify key trends  
-- Generated actionable business insights to support data-driven decision-making
-  
----
+1. **Review pricing and discounting for Tables and Electronic Games**, the two loss-making sub-categories.
+2. **Investigate the April to September losses** before the next season: check discounts, costs and product mix.
+3. **Improve Furniture margin.** It brings 29% of revenue but under 10% of profit.
+4. **Revisit Clothing targets**, which were met in only 3 of 12 months.
+5. **Reduce reliance on two states** by testing campaigns in Delhi, Uttar Pradesh and West Bengal, which are profitable.
 
-## 🛠 Tools Used
+These are starting points for investigation. The data has no cost, discount or price fields, so it cannot show why a sale lost money.
 
-- **SQL** – Data extraction, joins, aggregations, and analytical queries  
-- **Excel** – Data cleaning, preprocessing, and exploratory analysis  
-- **Power BI** – Data modeling, DAX measures, and interactive dashboard design
-  
----
+## Dashboard
 
-## ⚡ Advanced Features
+Built in Power BI with slicers, KPI cards and three pages: [`PowerBI/Dashboard.pbix`](PowerBI/Dashboard.pbix).
 
-- Developed advanced DAX measures to compute key performance metrics, including Revenue, Profit, and Profit Margin  
-- Implemented Month-over-Month (MoM) growth analysis using DAX time intelligence functions  
-- Designed custom KPI cards using HTML formatting to enhance visual presentation and user experience  
-- Improved dashboard usability and aesthetics beyond standard Power BI visuals  
-- Built interactive reports with dynamic filtering, enabling user-driven analysis and insights  
+### Customer Analysis
+![Customer Analysis](Images/Customer_Details.png)
 
----
+### Product Analysis
+![Product Analysis](Images/Product_Details.png)
 
-## 🎯 Business Problem
+### Known limitations (planned fixes)
 
-An Indian e-commerce company relied on static Excel reports, resulting in limited visibility into key performance metrics and delayed, data-driven decision-making.
-The leadership team required a dynamic analytical solution to:
+Where the dashboard differs from the SQL results, use the SQL results.
 
-- Identify high-performing product categories driving overall revenue  
-- Analyze state-wise and city-wise sales performance to uncover regional trends  
-- Track monthly revenue against targets to monitor business growth  
-- Identify high-value customers to support retention and loyalty strategies  
+- The "+12.4% vs target" card is not correct; revenue is 1.0% below total target.
+- "Sales vs Target" shows the total target against every category.
+- The order count shows 501; the data has 500 orders.
+- The header says "2024 Dataset"; the data covers April 2018 to March 2019.
+- The monthly trend runs January to December instead of April to March.
 
-This project addresses these challenges by delivering an interactive Power BI dashboard supported by SQL-based analysis.
+## Data and Cleaning
 
----
+| File | Contents |
+|---|---|
+| `List of Orders.csv` | Order ID, date, customer, state, city |
+| `Order Details.csv` | Amount, profit, quantity, category, sub-category per line |
+| `Sales target.csv` | Monthly revenue target per category |
 
-## 📊 Dashboard Pages
+The SQL load step leaves the CSV files unchanged and:
 
-### 📈 Sales Overview
-![Sales](Images/Sales_Overview.png)
+- converts text to proper date and number types
+- skips 60 blank rows and trims stray spaces (for example `Kerala `)
+- corrects the spelling "Hankerchief" to "Handkerchief"
+- enforces primary keys, a foreign key and value checks
 
-### 👥 Customer Analysis
-![Customer](Images/Customer_Details.png)
+Not auto-corrected, only reported: Delhi and Chandigarh each appear under two states. There is no customer ID, so customers are identified by name, state and city.
 
-### 📦 Product Analysis
-![Product](Images/Product_Details.png)
+## How to Run
 
----
+Requires SQL Server 2017 or later (Express is fine) and `sqlcmd`. In PowerShell, from the project folder:
 
-## 💡 Key Insights
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -C -Q "CREATE DATABASE EcommerceSales"
+$env:DataPath = "$PWD\XL"
+sqlcmd -S .\SQLEXPRESS -E -C -d EcommerceSales -b -i SQL\01_load.sql
+sqlcmd -S .\SQLEXPRESS -E -C -d EcommerceSales -b -i SQL\02_data_quality.sql
+sqlcmd -S .\SQLEXPRESS -E -C -d EcommerceSales -b -i SQL\03_analysis.sql
+```
 
-- 📍 Maharashtra and Madhya Pradesh together contribute approximately 46% of total revenue, indicating strong market concentration in these regions  
-- 📦 Electronics category is the primary revenue driver, contributing around 38% of overall sales  
-- 👕 Clothing category delivers the highest profit margin (~8%), highlighting strong profitability potential  
-- 📉 July recorded the lowest sales, suggesting potential seasonal demand fluctuations  
-- 👥 Top 10 customers contribute approximately 21% of total revenue, indicating opportunities for targeted retention strategies  
+The SQL Server service must be able to read the `XL` folder. If loading reports "Access is denied", copy the project to a folder such as `C:\Users\Public`.
 
----
-
-## 📈 Business Impact
-
-- Enabled identification of high-performing regions and product categories for focused business strategies  
-- Supported optimization of marketing campaigns and inventory planning based on sales trends  
-- Improved customer targeting and retention through identification of high-value customers  
-- Facilitated data-driven decision-making through an interactive and insightful dashboard  
-
-
-
-
-## 📁 Folder Structure
+## Project Structure
 
 ```
 Ecommerce-sales-analysis/
-├── Images/
-│   ├── Customer_Details.png
-│   ├── Product_Details.png
-│   └── Sales_Overview.png
-├── PowerBI/
-│   └── Dashboard.pbix
+├── Images/                 dashboard screenshots
+├── PowerBI/Dashboard.pbix
 ├── SQL/
-│   └── all_queries.sql
-├── XL/
-│   ├── List of Orders.csv
-│   ├── Order Details.csv
-│   └── Sales target.csv
+│   ├── 01_load.sql         tables, cleaning, loading, view
+│   ├── 02_data_quality.sql validation checks
+│   └── 03_analysis.sql     business questions
+├── XL/                     source CSV files
 └── README.md
 ```
 
-## How to Run the SQL (SQL Server)
+## Tools
 
-1. Create a database.
-2. Import each CSV from `XL/` as a table with these names:
-
-   | File | Table |
-   |---|---|
-   | `List of Orders.csv` | `List_of_Orders` |
-   | `Order Details.csv` | `Order_Details` |
-   | `Sales target.csv` | `Sales_Target` |
-
-3. Keep `Order Date` and `Month of Order Date` as text, and `Amount` and `Target` as numbers.
-4. Skip the empty rows at the end of `List of Orders.csv`.
-5. Run `SQL/all_queries.sql`.
-
----
-
-## 🔍 Key SQL Queries
-
-```sql
--- Revenue and Profit by Category
-SELECT
-    d.[Category],
-    COUNT(DISTINCT o.[Order ID])   AS TotalOrders,
-    SUM(d.[Amount])                AS TotalRevenue,
-    SUM(d.[Profit])                AS TotalProfit,
-    ROUND(SUM(d.[Profit]) * 100.0
-        / NULLIF(SUM(d.[Amount]), 0), 2) AS MarginPct
-FROM [List_of_Orders] AS o
-INNER JOIN [Order_Details] AS d
-    ON o.[Order ID] = d.[Order ID]
-GROUP BY d.[Category]
-ORDER BY TotalRevenue DESC;
-
--- Top 10 Customers
-SELECT TOP 10
-    o.[CustomerName],
-    o.[State],
-    SUM(d.[Amount])  AS Revenue,
-    SUM(d.[Profit])  AS Profit,
-    RANK() OVER (ORDER BY SUM(d.[Amount]) DESC) AS Rnk
-FROM [List_of_Orders] AS o
-INNER JOIN [Order_Details] AS d
-    ON o.[Order ID] = d.[Order ID]
-GROUP BY o.[CustomerName], o.[State]
-ORDER BY Revenue DESC;
-
--- Monthly Revenue with MoM Growth
-WITH monthly AS (
-    SELECT
-        FORMAT(CONVERT(DATE, o.[Order Date], 103), 'yyyy-MM') AS YM,
-        SUM(d.[Amount]) AS Revenue
-    FROM [List_of_Orders] AS o
-    INNER JOIN [Order_Details] AS d ON o.[Order ID] = d.[Order ID]
-    GROUP BY FORMAT(CONVERT(DATE, o.[Order Date], 103), 'yyyy-MM')
-)
-SELECT
-    YM,
-    Revenue,
-    LAG(Revenue) OVER (ORDER BY YM) AS PrevRevenue,
-    ROUND((Revenue - LAG(Revenue) OVER (ORDER BY YM)) * 100.0
-        / NULLIF(LAG(Revenue) OVER (ORDER BY YM), 0), 2) AS MoMGrowth
-FROM monthly ORDER BY YM;
-```
+SQL Server (T-SQL), Power BI (data modelling, DAX), Excel/CSV.
 
 ---
 
